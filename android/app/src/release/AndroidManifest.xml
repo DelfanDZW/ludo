@@ -1,0 +1,4 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Dibutuhkan supaya APK rilis boleh memakai jaringan. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+</manifest>
