@@ -193,16 +193,16 @@ void main() {
     expect(room.requests, ['roll', 'move 0']);
   });
 
-  testWidgets('waktu berjalan mundur dari 15 detik', (tester) async {
+  testWidgets('waktu berjalan mundur dari 30 detik', (tester) async {
     useScreen(tester, const Size(390, 844));
     final game = startedGame(4);
     final room = FakeRoom.withPlayers(6, game: GameSnapshot.of(game));
     await tester.pumpWidget(wrap(gameScreen(room)));
     await tester.pump();
-    expect(clockText(tester), '15');
+    expect(clockText(tester), '30');
     await tester.pump(const Duration(milliseconds: 6500));
-    expect(clockText(tester), '9');
-    await tester.pump(const Duration(seconds: 20));
+    expect(clockText(tester), '24');
+    await tester.pump(const Duration(seconds: 30));
     expect(clockText(tester), '0');
   });
 

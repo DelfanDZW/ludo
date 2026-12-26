@@ -9,34 +9,43 @@ import 'dart:ui' show Offset;
 
 import 'ludo_engine.dart';
 
+typedef _FinishSize = ({double radius, double gap, double inset, double hub});
+typedef _BaseSize = ({double gap, double shift});
+
 class BoardGeometry {
   /// [arms] hanya boleh 4, 5, atau 6, sesuai tabel ukuran di bawah.
   BoardGeometry(this.arms)
     : cellSize = _cellSizes[arms]!,
       armAngle = 2 * pi / arms,
-      slotRadius = _finishSlots[arms]![0],
-      _slotGap = _finishSlots[arms]![1],
-      _slotInset = _finishSlots[arms]![2],
-      hubRadius = _finishSlots[arms]![3],
-      _baseGap = _baseSlotGaps[arms]![0],
-      _baseShift = _baseSlotGaps[arms]![1];
+      slotRadius = _finishSizes[arms]!.radius,
+      _slotGap = _finishSizes[arms]!.gap,
+      _slotInset = _finishSizes[arms]!.inset,
+      hubRadius = _finishSizes[arms]!.hub,
+      _baseGap = _baseSizes[arms]!.gap,
+      _baseShift = _baseSizes[arms]!.shift;
 
   static const double boardSize = 400;
 
+  /// Lebar satu petak. Dengan ukuran ini papannya pas di kotak 400 x 400, dan
+  /// tepi tersempitnya masih tersisa sekitar 5.
   static const Map<int, double> _cellSizes = {4: 26, 5: 24, 6: 22.6};
 
-  /// Radius tempat pion, jarak antartempat, jarak dari tepi, radius pusat.
-  static const Map<int, List<double>> _finishSlots = {
-    4: [5.8, 15, 10, 6.5],
-    5: [6.4, 16.5, 11, 9],
-    6: [7, 18, 11.5, 12],
+  /// Ukuran di segitiga tengah. `radius` untuk tempat pion, `gap` jarak antar
+  /// tempat pion, `inset` jaraknya dari sisi luar segitiga, dan `hub` radius
+  /// lingkaran putih di pusat. Makin banyak lengan, segitiganya makin tinggi,
+  /// jadi isinya bisa dibuat lebih besar.
+  static const Map<int, _FinishSize> _finishSizes = {
+    4: (radius: 5.8, gap: 15.0, inset: 10.0, hub: 6.5),
+    5: (radius: 6.4, gap: 16.5, inset: 11.0, hub: 9.0),
+    6: (radius: 7.0, gap: 18.0, inset: 11.5, hub: 12.0),
   };
 
-  /// Jarak antartempat pion di markas dan pergeserannya ke arah luar.
-  static const Map<int, List<double>> _baseSlotGaps = {
-    4: [26.5, 5],
-    5: [25.5, 2.5],
-    6: [24.5, 0],
+  /// Susunan pion di markas. `gap` jarak dari pion tengah ke tiga pion
+  /// lainnya, dan `shift` menggeser semuanya menjauhi pusat papan.
+  static const Map<int, _BaseSize> _baseSizes = {
+    4: (gap: 26.5, shift: 5.0),
+    5: (gap: 25.5, shift: 2.5),
+    6: (gap: 24.5, shift: 0.0),
   };
 
   final int arms;
@@ -157,6 +166,8 @@ class BoardGeometry {
     final shift = (middle - inner) / (middle - inner).distance * _baseShift;
     final slots = [middle + shift];
     for (var i = 0; i < corners.length; i++) {
+      // Markas papan 4 pemain siku-siku di sudut dalamnya, jadi pion di sudut
+      // itu ditarik lebih dekat ke tengah.
       final gap = i == 0 && arms == 4 ? 22.0 : _baseGap;
       final direction = (corners[i] - middle) / (corners[i] - middle).distance;
       slots.add(middle + direction * gap + shift);

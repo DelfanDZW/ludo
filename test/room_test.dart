@@ -232,7 +232,7 @@ void main() {
       expect(a.players.last.color, mine);
     });
 
-    test('NPC melempar dadu sendiri tanpa menunggu 15 detik', () async {
+    test('NPC melempar dadu sendiri tanpa menunggu 30 detik', () async {
       final slow = RoomHost(dice: () => 3);
       final a = await openRoom(slow);
       a.addNpc();

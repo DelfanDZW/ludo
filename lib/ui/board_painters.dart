@@ -16,6 +16,9 @@ Paint _stroke(Color color, double width) => Paint()
 Path _polygon(List<Offset> points) => Path()..addPolygon(points, true);
 
 /// Menggambar segi banyak dengan sudut yang membulat.
+///
+/// Sudutnya membulat karena garis tepi setebal [round], jadi bentuknya ikut
+/// melebar setengah dari angka itu.
 void _drawRounded(
   Canvas canvas,
   List<Offset> points,
@@ -27,7 +30,8 @@ void _drawRounded(
   canvas.drawPath(path, _stroke(color, round));
 }
 
-/// Bintang bersudut lima, diputar sejauh [turn] radian.
+/// Bintang bersudut lima, diputar sejauh [turn] radian. Lekukannya 0.48 dari
+/// radius supaya gemuk; bintang yang lancip sekitar 0.38.
 List<Offset> _star(Offset middle, double radius, double turn) {
   return [
     for (var i = 0; i < 10; i++)
@@ -71,6 +75,7 @@ class BoardPainter extends CustomPainter {
   void _drawArm(Canvas canvas, int arm) {
     final own = colors[arm];
     final turn = arm * geometry.armAngle;
+    // Dikurangi 2 supaya ada celah antarpetak.
     final side = geometry.cellSize - 2;
     for (var row = 0; row < 6; row++) {
       for (var column = 0; column < 3; column++) {
@@ -101,6 +106,7 @@ class BoardPainter extends CustomPainter {
   }
 
   void _drawFinish(Canvas canvas, int arm) {
+    // Jarak dari garis batas, supaya segitiga yang bersebelahan tidak menempel.
     const gap = 2.6;
     final color = colors[arm].main;
     final half = geometry.armAngle / 2;
@@ -133,8 +139,10 @@ class BoardPainter extends CustomPainter {
     final own = colors[arm];
     final isActive = arm == activeSeat;
     final outline = geometry.basePolygon(arm, 8);
+    // Garis gelapnya tertutup garis warna, jadi yang terlihat hanya 3.5.
     if (isActive) _drawRounded(canvas, outline, textColor, 17);
     _drawRounded(canvas, outline, own.main, 10);
+    // Bagian dalam dimulai 5 dari tepi garis warna. Itulah tebal bingkainya.
     _drawRounded(
       canvas,
       geometry.basePolygon(arm, 11.5),
@@ -143,6 +151,7 @@ class BoardPainter extends CustomPainter {
     );
     final slotPaint = _fill(isActive ? cellColor : own.slot);
     for (final slot in geometry.baseSlots[arm]) {
+      // Diturunkan sedikit supaya pion terlihat berdiri di atasnya.
       canvas.drawCircle(slot + const Offset(0, 1), 10.5, slotPaint);
     }
   }
@@ -184,6 +193,8 @@ class PawnPainter extends CustomPainter {
   final List<PawnView> pawns;
   final List<PlayerColors> colors;
 
+  /// Bentuk pion di sekitar titik (0, 0). Lebarnya 12, dan tingginya dari
+  /// -10.8 di puncak kepala sampai 6.6 di alas.
   static final Path body = Path()
     ..moveTo(-6, 5.6)
     ..quadraticBezierTo(-6, 2.8, -3.8, 2)
@@ -208,6 +219,7 @@ class PawnPainter extends CustomPainter {
         canvas.drawCircle(const Offset(0, -1), 12, _fill(cellColor));
         canvas.drawCircle(const Offset(0, -1), 12, _stroke(textColor, 1.8));
       }
+      // Garis putih memisahkan pion dari petak yang warnanya sama.
       canvas.drawPath(body, _stroke(cellColor, 2.4));
       canvas.drawCircle(head, 4, _stroke(cellColor, 2.4));
       canvas.drawPath(body, _fill(color));
@@ -251,6 +263,7 @@ class _PawnIconPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     canvas.translate(size.width / 2, size.height / 2);
+    // Lingkaran alasnya bergaris tengah 26, dihitung dengan satuan pion.
     canvas.scale(size.width / 26);
     canvas.drawCircle(Offset.zero, 13, _fill(background));
     canvas.translate(0, 1.1);
@@ -301,6 +314,7 @@ class DashedBorderPainter extends CustomPainter {
       );
     final paint = _stroke(color, 2);
     for (final metric in border.computeMetrics()) {
+      // Garis sepanjang 6, lalu celah 5.
       for (var start = 0.0; start < metric.length; start += 11) {
         canvas.drawPath(metric.extractPath(start, start + 6), paint);
       }
@@ -320,8 +334,9 @@ class BoardPicturePainter extends CustomPainter {
   /// Letak pusat papan, dari 0 (atas) sampai 1 (bawah).
   final double middle;
 
-  /// Lebar papan dibanding lebar layar.
-  static const double _zoom = 1.487;
+  /// Lebar papan dibanding lebar layar. Dibuat lebih dari 1 supaya lengannya
+  /// terpotong tepi layar.
+  static const double _zoom = 1.5;
 
   static final BoardGeometry _geometry = BoardGeometry(6);
 

@@ -16,11 +16,11 @@ const int maxNameLength = 12;
 
 /// Batas waktu untuk melempar dadu, dan juga untuk memilih pion.
 /// Ubah angka ini kalau waktunya terlalu cepat atau terlalu lama.
-const Duration defaultTurnLimit = Duration(seconds: 15);
+const Duration defaultTurnLimit = Duration(seconds: 30);
 
 /// Jeda NPC sebelum melempar dadu, dan juga sebelum menjalankan pion.
 /// Ubah angka ini kalau NPC bermain terlalu cepat atau terlalu lambat.
-const Duration npcPause = Duration(milliseconds: 800);
+const Duration npcPause = Duration(milliseconds: 1200);
 
 /// Lama animasi. Host ikut menghitungnya supaya waktu pemain tidak berkurang.
 const Duration diceDuration = Duration(milliseconds: 500);
