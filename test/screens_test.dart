@@ -34,13 +34,13 @@ LobbyScreen lobbyScreen(FakeRoom room, {String? code}) {
   return LobbyScreen(client: room, roomCode: code, onExit: () {});
 }
 
-/// Permainan 6 orang, dan pion pertama Merah sudah berada di langkah 10.
+/// Permainan 6 orang, dan dua pion Merah sudah berada di jalur.
 LudoGame startedGame(int dice) {
   return LudoGame(
     players: seatsFor(6),
     dice: () => dice,
     initialPawns: {
-      0: [10, inBase, inBase, inBase],
+      0: [10, 20, inBase, inBase],
     },
   );
 }
@@ -193,6 +193,25 @@ void main() {
     expect(room.requests, ['roll', 'move 0']);
   });
 
+  testWidgets('pion satu-satunya jalan tanpa disuruh memilih', (tester) async {
+    useScreen(tester, const Size(390, 844));
+    final game = LudoGame(
+      players: seatsFor(6),
+      dice: () => 4,
+      initialPawns: {
+        0: [10, inBase, inBase, inBase],
+      },
+    );
+    final room = FakeRoom.withPlayers(6, game: GameSnapshot.of(game));
+    await tester.pumpWidget(wrap(gameScreen(room)));
+    game.roll();
+    room.onEvent!(GameEvent(seat: 0, after: GameSnapshot.of(game)));
+    await finishRoll(tester);
+    expect(find.text('Kamu dapat 4, pionnya jalan otomatis.'), findsOneWidget);
+    await tester.pump(const Duration(seconds: 1));
+    expect(clockText(tester), '30');
+  });
+
   testWidgets('waktu berjalan mundur dari 30 detik', (tester) async {
     useScreen(tester, const Size(390, 844));
     final game = startedGame(4);
@@ -220,7 +239,7 @@ void main() {
       players: seatsFor(6),
       dice: () => 4,
       initialPawns: {
-        1: [10, inBase, inBase, inBase],
+        1: [10, 20, inBase, inBase],
       },
     );
     final room = FakeRoom.withPlayers(

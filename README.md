@@ -20,6 +20,7 @@ Aturan yang dipakai:
 - Dapat 6, makan pion lawan, atau masuk finish berarti lempar sekali lagi.
 - Petak berbintang aman. Di petak lain, pion yang bertumpuk pun bisa dimakan semua.
 - Masuk finish harus dengan angka yang pas.
+- Kalau cuma satu pion yang bisa jalan, pion itu jalan otomatis.
 - Waktunya 30 detik. Kalau habis, dadu dan pion jalan otomatis.
 
 ## Menjalankan

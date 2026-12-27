@@ -250,6 +250,33 @@ void main() {
       expect(a.game!.turn, 0);
     });
 
+    test('pion jalan sendiri hanya kalau pilihannya satu', () async {
+      // Lemparan 6 pertama punya empat pilihan, lemparan 3 cuma satu.
+      final rolls = [6, 3].iterator;
+      final slow = RoomHost(dice: () => (rolls..moveNext()).current);
+      final a = await openRoom(slow);
+      await RoomClient.connect(
+        address: '127.0.0.1',
+        port: slow.port,
+        name: 'Budi',
+      ).then((friend) => addTearDown(friend.close));
+      await waitFor(() => a.players.length == 2);
+      final events = <GameEvent>[];
+      a.onEvent = events.add;
+      a.startGame();
+      await waitFor(() => a.game != null);
+      a.roll();
+      await Future<void>.delayed(const Duration(seconds: 3));
+      expect(events.length, 1);
+
+      a.move(0);
+      a.roll();
+      await waitFor(() => events.length == 4);
+      expect(events.last.move!.to, 3);
+      expect(events.last.isAutomatic, isFalse);
+      expect(a.game!.turn, 2);
+    });
+
     test('satu pemain melawan tiga NPC sampai selesai', () async {
       final random = Random(5);
       final quick = RoomHost(
@@ -264,8 +291,11 @@ void main() {
       await waitFor(() => a.players.length == 4);
       final seats = <int>{};
       a.onEvent = (event) {
-        // Hanya giliran pemain yang dianggap kehabisan waktu.
-        expect(event.isAutomatic, event.seat == 0);
+        // Hanya giliran pemain yang dianggap kehabisan waktu. Pion
+        // satu-satunya jalan otomatis tanpa dianggap kehabisan waktu.
+        if (event.move == null || event.seat != 0) {
+          expect(event.isAutomatic, event.seat == 0);
+        }
         if (event.move != null) seats.add(event.seat);
       };
       a.startGame();
