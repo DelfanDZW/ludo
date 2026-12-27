@@ -277,10 +277,12 @@ class RoomHost {
       'auto': isAutomatic,
       'game': GameSnapshot.of(game).toJson(),
     });
-    // Setelah lemparan otomatis, pionnya juga langsung jalan otomatis.
+    // Pion langsung jalan setelah lemparan otomatis, atau kalau pilihannya
+    // cuma satu.
+    final movable = game.movablePawns.length;
     _startTimer(
       diceDuration,
-      isPawnNext: isAutomatic && game.phase == TurnPhase.moving,
+      isPawnNext: movable == 1 || (isAutomatic && movable > 0),
     );
   }
 
@@ -329,10 +331,12 @@ class RoomHost {
     if (game.phase == TurnPhase.rolling) {
       _rollDice(game, isAutomatic: !isNpc);
     } else if (game.phase == TurnPhase.moving) {
+      // Pion satu-satunya jalan bukan karena waktu habis.
+      final isTimeout = !isNpc && game.movablePawns.length > 1;
       final pawn = isNpc
           ? pickPawnForNpc(game, _random)
           : pickPawnAutomatically(game, _random);
-      _movePawn(game, pawn, isAutomatic: !isNpc);
+      _movePawn(game, pawn, isAutomatic: isTimeout);
     }
   }
 

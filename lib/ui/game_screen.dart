@@ -148,7 +148,8 @@ class _GameScreenState extends State<GameScreen> with TickerProviderStateMixin {
     if (isPawnAutomatic && _shown.phase == TurnPhase.moving) {
       // Host langsung menjalankan pion acak, jadi waktunya tidak diulang.
       _clock.value = 1;
-    } else {
+    } else if (_shown.movable.length != 1) {
+      // Pion satu-satunya langsung dijalankan host, jadi tanpa hitungan waktu.
       _clock.forward(from: 0);
     }
   }
@@ -175,7 +176,9 @@ class _GameScreenState extends State<GameScreen> with TickerProviderStateMixin {
     setState(() {
       _shown = event.after;
       if (_shown.phase == TurnPhase.moving) {
-        if (event.isAutomatic) {
+        if (_shown.movable.length == 1) {
+          _message = '$intro$name dapat $value, pionnya jalan otomatis.';
+        } else if (event.isAutomatic) {
           _message = '$intro$name dapat $value, pionnya dipilih acak.';
         } else if (event.seat == _mySeat) {
           _message = 'Pilih pion yang dilingkari.';
