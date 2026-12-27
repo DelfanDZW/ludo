@@ -1,10 +1,10 @@
 # Ludo
 
-Saya bikin game ini karena lagi gabut dan pengin saja, soalnya biasanya memang main bareng teman.
+Saya bikin game ini karena lagi gabut, soalnya biasanya memang main bareng teman.
 
-Mainnya di Android, maksimal 6 orang, dari HP masing-masing. Tidak perlu akun atau server pusat: satu HP jadi host, yang lain masuk pakai kode room. Kalau lagi sendirian, bisa lawan NPC.
+Main di Android, maksimal 6 orang, dari HP masing-masing. Tidak perlu akun atau server pusat: satu HP jadi host, yang lain masuk pakai kode room. Kalau lagi sendirian, bisa lawan NPC. (Pengennya)
 
-> **Catatan:** versi multiplayer belum siap dan masih dalam tahap pengembangan. Untuk sekarang, mainnya lawan NPC dulu.
+> **Note:** versi multiplayer belum bisa dan masih dalam tahap pengembangan. Untuk sekarang, mainnya lawan NPC dulu.
 
 ## Cara main
 
