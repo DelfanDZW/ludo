@@ -3,8 +3,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ludo/game/board_geometry.dart';
 import 'package:ludo/game/ludo_engine.dart';
 import 'package:ludo/net/protocol.dart';
-import 'package:ludo/ui/game_screen.dart';
-import 'package:ludo/ui/lobby_screen.dart';
+import 'package:ludo/ui/screens/game_screen.dart';
+import 'package:ludo/ui/screens/lobby_screen.dart';
 import 'package:ludo/ui/ludo_theme.dart';
 
 import 'helpers.dart';

@@ -3,12 +3,12 @@ import 'dart:math';
 
 import 'package:flutter/widgets.dart';
 
-import '../game/board_geometry.dart';
-import '../game/ludo_engine.dart';
-import '../net/protocol.dart';
-import '../net/room_client.dart';
-import 'board_painters.dart';
-import 'ludo_theme.dart';
+import '../../game/board_geometry.dart';
+import '../../game/ludo_engine.dart';
+import '../../net/protocol.dart';
+import '../../net/room_client.dart';
+import '../board_painters.dart';
+import '../ludo_theme.dart';
 
 /// Pion yang sedang bergerak dari satu petak ke petak lain.
 class _Travel {

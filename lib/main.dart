@@ -7,9 +7,9 @@ import 'net/host_address.dart';
 import 'net/room_client.dart';
 import 'net/room_code.dart';
 import 'net/room_host.dart';
-import 'ui/game_screen.dart';
-import 'ui/home_screen.dart';
-import 'ui/lobby_screen.dart';
+import 'ui/screens/game_screen.dart';
+import 'ui/screens/home_screen.dart';
+import 'ui/screens/lobby_screen.dart';
 import 'ui/ludo_theme.dart';
 
 Future<void> main() async {

@@ -43,7 +43,7 @@ flutter build apk --release --target-platform android-arm64
 
 - `lib/game` berisi aturan main, pilihan pion NPC, dan perhitungan bentuk papan. Tidak ada kode tampilan atau jaringan di sini.
 - `lib/net` berisi sambungan antar-HP. `RoomHost` berjalan di HP host, dan semua pemain terhubung lewat `RoomClient`.
-- `lib/ui` berisi semua layar. Papan, pion, dan dadunya digambar di `board_painters.dart`, bukan dari file gambar.
+- `lib/ui` berisi tampilan: halaman di `screens`, komponennya di `components`. Kerangka halaman yang dipakai bersama ada di `components/sheet_page.dart`. Papan, pion, dan dadunya digambar di `board_painters.dart`, bukan dari file gambar.
 
 HP pemain cuma mengirim permintaan, misalnya "lempar dadu". Hasilnya ditentukan `RoomHost`, lalu dikirim ke semua HP, jadi angka dadu tidak bisa diakali dari HP pemain. Bentuk pesannya ada di `lib/net/protocol.dart`.
 
